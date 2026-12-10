@@ -1,0 +1,5 @@
+<!--pages/report/report.wxml - 中转页占位 -->
+<view class="redirect-loading">
+  <view class="redirect-spinner"></view>
+  <text class="redirect-text">正在打开报告…</text>
+</view>

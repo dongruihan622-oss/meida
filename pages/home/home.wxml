@@ -1,0 +1,113 @@
+<view class="home-page">
+  <view class="home-header">
+    <view class="brand-line">
+      <text class="brand-zh">美哒</text>
+      <text class="brand-en">Meeta</text>
+    </view>
+    <text class="brand-subtitle">国内首款「反种草」形象诊断平台</text>
+  </view>
+
+  <view class="hero-media" bindtap="onHeroTap" hover-class="tap-scale">
+    <video
+      class="hero-video"
+      src="cloud://dada-d9gw8x8fb426caba5.6461-dada-d9gw8x8fb426caba5-1435078506/home-intro-v2.mp4"
+      object-fit="cover"
+      autoplay="{{true}}"
+      loop="{{true}}"
+      muted="{{true}}"
+      controls="{{false}}"
+      show-center-play-btn="{{false}}"
+      show-play-btn="{{false}}"
+      show-fullscreen-btn="{{false}}"
+      enable-progress-gesture="{{false}}"
+      show-progress="{{false}}"
+    ></video>
+    <view class="hero-tap" catchtap="onHeroTap"></view>
+    <view class="media-shade"></view>
+    <view class="hero-cta" catchtap="onHeroTap" hover-class="hero-cta-active">
+      <text class="hero-cta-text">点击开启 · 形象风格分析</text>
+    </view>
+  </view>
+
+  <view class="live-ticker">
+    <swiper class="ticker-swiper" vertical autoplay circular interval="3000" duration="500">
+      <swiper-item wx:for="{{tickerList}}" wx:key="index">
+        <text class="ticker-text">{{item}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view class="feature-grid">
+    <view class="feature-card outfit-card" bindtap="onOutfitTap" hover-class="feature-card-active">
+      <view class="feature-copy">
+        <text class="feature-title">穿搭决策</text>
+        <text class="feature-subtitle">看看这件到底适不适合</text>
+      </view>
+      <view class="outfit-illustration" aria-hidden="true">
+        <view class="outfit-soft-circle"></view>
+        <view class="outfit-hanger">
+          <view class="hanger-hook"></view>
+          <view class="hanger-arm hanger-arm-left"></view>
+          <view class="hanger-arm hanger-arm-right"></view>
+          <view class="hanger-base"></view>
+        </view>
+        <view class="outfit-bag">
+          <view class="outfit-bag-handle"></view>
+          <view class="outfit-bag-body"></view>
+          <view class="outfit-bag-top"></view>
+          <view class="outfit-bag-dot outfit-bag-dot-left"></view>
+          <view class="outfit-bag-dot outfit-bag-dot-right"></view>
+        </view>
+      </view>
+      <view class="card-go"><text>›</text></view>
+    </view>
+
+    <view class="feature-card plan-card" bindtap="onPlanTap" hover-class="feature-card-active">
+      <view class="feature-copy">
+        <text class="feature-title">28天蜕变</text>
+        <text class="feature-subtitle">每天完成3件变美小事</text>
+      </view>
+      <view class="calendar-illustration" aria-hidden="true">
+        <view class="calendar-rings">
+          <view class="calendar-ring"></view>
+          <view class="calendar-ring"></view>
+          <view class="calendar-ring"></view>
+          <view class="calendar-ring"></view>
+        </view>
+        <view class="calendar-head"></view>
+        <view class="calendar-grid">
+          <text>✓</text><text></text><text>✓</text>
+          <text>✓</text><text>✓</text><text>✓</text>
+        </view>
+        <view class="calendar-check">✓</view>
+      </view>
+      <view class="card-go"><text>›</text></view>
+    </view>
+  </view>
+
+  <!-- 登录确认弹窗 -->
+  <view class="login-modal-mask" wx:if="{{showLoginModal}}" bindtap="onCloseLoginModal">
+    <view class="login-modal" catchtap="onPreventBubble">
+      <view class="login-modal-title">完善个人信息</view>
+      <view class="login-modal-desc">点击即可获取微信头像和昵称，也可自行编辑</view>
+      <view class="login-avatar-area">
+        <button class="login-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image wx:if="{{loginAvatarUrl}}" class="login-avatar-img" src="{{loginAvatarUrl}}" mode="aspectFill" />
+          <view wx:else class="login-avatar-placeholder">
+            <text class="login-avatar-add">+</text>
+          </view>
+          <view class="login-avatar-edit">选择头像</view>
+        </button>
+      </view>
+      <view class="login-nickname-area">
+        <input class="login-nickname-input" type="nickname" placeholder="点击获取微信昵称"
+               value="{{loginNickname}}" bindinput="onNicknameInput" bindblur="onNicknameInput" bindconfirm="onNicknameInput"
+               focus="{{autoFocusNickname}}" />
+      </view>
+      <view class="login-confirm-btn" bindtap="onConfirmLogin">
+        <text>确认开启</text>
+      </view>
+      <view class="login-skip" bindtap="onSkipLogin">暂不设置，直接体验</view>
+    </view>
+  </view>
+</view>
